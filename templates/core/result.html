@@ -1,0 +1,65 @@
+{% extends 'core/app_base.html' %}
+{% block title %}CareerMatch AI | {% if lang == 'en' %}Result{% else %}النتيجة{% endif %}{% endblock %}
+{% block app_content %}
+<div class="app-heading">
+  <div>
+    <p class="eyebrow eyebrow--dark">CAREERMATCH AI</p>
+    <h1>{{ result.job_title }}</h1>
+    <p>{% if lang == 'en' %}Your comparison and practical next steps.{% else %}مقارنتك والخطوات العملية التالية.{% endif %}</p>
+  </div>
+  <a class="button button--gold" href="{% url 'analyze' %}">{% if lang == 'en' %}New analysis{% else %}تحليل جديد{% endif %}</a>
+</div>
+{% if review_error %}
+  <div class="error-panel" role="status">{% if lang == 'en' %}The AI review was unavailable. Your skill comparison was saved.{% else %}تعذّرت المراجعة الذكية. حُفظت مقارنة المهارات.{% endif %}</div>
+{% endif %}
+{% if result.fit_label is not None %}
+<section class="ai-review" aria-labelledby="local-fit-heading">
+  <p class="eyebrow eyebrow--dark">{% if lang == 'en' %}LOCAL MODEL{% else %}النموذج المحلي{% endif %}</p>
+  <h2 id="local-fit-heading">{% if lang == 'en' %}Estimated fit{% else %}تصنيف التوافق{% endif %}</h2>
+  <p class="ai-summary">
+    {% if result.fit_label == 2 %}{% if lang == 'en' %}Strong match{% else %}توافق قوي{% endif %}
+    {% elif result.fit_label == 1 %}{% if lang == 'en' %}Partial match{% else %}توافق جزئي{% endif %}
+    {% else %}{% if lang == 'en' %}Low match{% else %}توافق ضعيف{% endif %}{% endif %}
+  </p>
+  <p class="helper">{% if lang == 'en' %}Experimental classification based on the project's labeled examples. Review the experience evidence yourself; this is not a hiring probability.{% else %}تصنيف تجريبي مبني على أمثلة المشروع المصنّفة. راجع أدلة الخبرة بنفسك؛ هذه ليست احتمالية توظيف.{% endif %}</p>
+</section>
+{% endif %}
+{% if result.ai_feedback %}
+<section class="ai-review" aria-labelledby="ai-heading">
+  <p class="eyebrow eyebrow--dark">{% if lang == 'en' %}AI REVIEW{% else %}مراجعة بالذكاء الاصطناعي{% endif %}</p>
+  <h2 id="ai-heading">{% if lang == 'en' %}Contextual review{% else %}قراءة أعمق لخبرتك{% endif %}</h2>
+  <p class="ai-summary">{{ result.ai_feedback.summary }}</p>
+  <div class="analysis-grid">
+    <div>
+      <h3>{% if lang == 'en' %}Evidence of fit{% else %}نقاط توافق مدعومة{% endif %}</h3>
+      <ul>{% for item in result.ai_feedback.strengths %}<li>{{ item }}</li>{% empty %}<li>{% if lang == 'en' %}No clear evidence identified.{% else %}لم يُحدّد دليل واضح.{% endif %}</li>{% endfor %}</ul>
+    </div>
+    <div>
+      <h3>{% if lang == 'en' %}Details to clarify{% else %}نقاط تحتاج توضيحاً{% endif %}</h3>
+      <ul>{% for item in result.ai_feedback.gaps %}<li>{{ item }}</li>{% empty %}<li>{% if lang == 'en' %}No specific gap identified.{% else %}لم تُحدّد فجوة واضحة.{% endif %}</li>{% endfor %}</ul>
+    </div>
+  </div>
+  <h3>{% if lang == 'en' %}Suggested next steps{% else %}خطوات مقترحة{% endif %}</h3>
+  <ol>{% for item in result.ai_feedback.next_steps %}<li>{{ item }}</li>{% endfor %}</ol>
+</section>
+{% endif %}
+<section class="keyword-review" aria-labelledby="keyword-heading">
+  <h2 id="keyword-heading">{% if lang == 'en' %}Exact skill terms{% else %}مطابقة أسماء المهارات{% endif %}</h2>
+  <p class="helper">{% if lang == 'en' %}This percentage counts exact terms from a limited list. It is not a hiring probability.{% else %}هذه النسبة تعدّ أسماء مهارات من قائمة محدودة، ولا تتنبأ بقرار التوظيف.{% endif %}</p>
+  {% if result.matched or result.missing %}
+  <div class="score-panel"><strong>{{ result.score }}%</strong><span>{% if lang == 'en' %}Named skill match{% else %}تطابق الأسماء المذكورة{% endif %}</span></div>
+  {% else %}
+  <div class="analysis-notice" role="status">{% if lang == 'en' %}No skill terms from the current vocabulary were found in this job description, so a percentage cannot be calculated.{% else %}لم يُعثر على مهارات من القائمة الحالية في وصف الوظيفة، لذا لا يمكن حساب نسبة مفيدة.{% endif %}</div>
+  {% endif %}
+  <div class="analysis-grid">
+    <div class="insight-panel">
+      <h3>{% if lang == 'en' %}Terms found{% else %}أسماء موجودة{% endif %}</h3>
+      <div class="chips">{% for skill in result.matched %}<span class="chip">{{ skill }}</span>{% empty %}<p>{% if lang == 'en' %}No listed skill matched.{% else %}لا توجد مهارة مطابقة ضمن القائمة.{% endif %}</p>{% endfor %}</div>
+    </div>
+    <div class="insight-panel">
+      <h3>{% if lang == 'en' %}Terms not found{% else %}أسماء لم تُذكر{% endif %}</h3>
+      <div class="chips">{% for skill in result.missing %}<span class="chip chip--outline">{{ skill }}</span>{% empty %}<p>{% if lang == 'en' %}None from the list.{% else %}لا يوجد ضمن القائمة.{% endif %}</p>{% endfor %}</div>
+    </div>
+  </div>
+</section>
+{% endblock %}

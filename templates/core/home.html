@@ -1,0 +1,49 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}CareerMatch AI | مسارك يبدأ بوضوح{% endblock %}
+{% block content %}
+<main class="site-shell">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__slides" aria-hidden="true">
+      <div class="hero__slide is-active" style="background-image:url('{% static 'core/images/hero-01.png' %}')"></div>
+      <div class="hero__slide" style="background-image:url('{% static 'core/images/hero-02.png' %}')"></div>
+      <div class="hero__slide" style="background-image:url('{% static 'core/images/hero-03.png' %}')"></div>
+      <div class="hero__slide" style="background-image:url('{% static 'core/images/hero-04.png' %}')"></div>
+      <div class="hero__slide" style="background-image:url('{% static 'core/images/hero-05.png' %}')"></div>
+    </div>
+    <div class="hero__veil"></div>
+    <nav class="navbar navbar-expand-lg hero__nav" aria-label="التنقل الرئيسي">
+      <div class="container-fluid px-4 px-md-5">
+        <a class="brand" href="{% url 'home' %}" aria-label="CareerMatch AI - الرئيسية"><span class="brand__mark">C</span><span>CareerMatch <i>AI</i></span></a>
+        <button class="navbar-toggler nav-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="فتح القائمة"><span></span><span></span><span></span></button>
+        <div class="collapse navbar-collapse" id="main-nav">
+          <ul class="navbar-nav mx-auto gap-lg-4">
+            <li class="nav-item"><a class="nav-link active" href="#how-it-works">{% if lang == 'en' %}How it works{% else %}كيف يعمل{% endif %}</a></li>
+            <li class="nav-item"><a class="nav-link" href="#features">{% if lang == 'en' %}Features{% else %}المزايا{% endif %}</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <div class="hero__content container-fluid px-4 px-md-5">
+      <p class="eyebrow">{% if lang == 'en' %}A clearer path to your next role{% else %}الخطوة الأذكى لمسارك المهني{% endif %}</p>
+      <h1 id="hero-title">{% if lang == 'en' %}Make your resume<br><em>speak to opportunity.</em>{% else %}اجعل سيرتك<br><em>تتحدث بلغة الفرص.</em>{% endif %}</h1>
+      <p class="hero__lead">{% if lang == 'en' %}Compare your resume with a job description and discover practical steps to improve your fit.{% else %}حلّل سيرتك، طابقها مع الوظيفة، واعرف بالضبط ما تحتاجه لتتقدّم بثقة.{% endif %}</p>
+      <div class="hero__actions">
+        <a class="button button--gold" href="{% if user.is_authenticated %}{% url 'analyze' %}{% else %}{% url 'register' %}{% endif %}">{% if lang == 'en' %}Analyze your resume{% else %}حلّل سيرتك الآن{% endif %} <span aria-hidden="true">←</span></a>
+        <a class="button button--outline" href="{% if user.is_authenticated %}{% url 'dashboard' %}{% else %}{% url 'login' %}{% endif %}">{% if user.is_authenticated %}{% if lang == 'en' %}My workspace{% else %}مساحتي المهنية{% endif %}{% else %}{% if lang == 'en' %}Sign in{% else %}تسجيل الدخول{% endif %}{% endif %}</a>
+      </div>
+    </div>
+    <div class="hero__footer container-fluid px-4 px-md-5">
+      <div class="slide-status"><button type="button" id="slide-toggle" aria-pressed="false" aria-label="{% if lang == 'en' %}Pause slideshow{% else %}إيقاف تبديل الصور مؤقتاً{% endif %}"></button><span id="slide-current">01</span><span class="slide-status__line" aria-hidden="true"><i></i></span><span>05</span></div>
+      <div class="stat-strip" aria-label="{% if lang == 'en' %}How it works{% else %}خطوات التحليل{% endif %}">
+        <div><strong>01</strong><span>{% if lang == 'en' %}Your resume{% else %}سيرتك الذاتية{% endif %}</span></div><div><strong>02</strong><span>{% if lang == 'en' %}Target role{% else %}الوظيفة المستهدفة{% endif %}</span></div><div><strong>03</strong><span>{% if lang == 'en' %}Skill insights{% else %}تحليل المهارات{% endif %}</span></div>
+      </div>
+    </div>
+  </section>
+  <section id="how-it-works" class="steps-section container py-5">
+    <p class="eyebrow eyebrow--dark">{% if lang == 'en' %}A simple process{% else %}عملية بسيطة، أثر واضح{% endif %}</p><h2>{% if lang == 'en' %}From your resume to your next step.{% else %}من سيرتك إلى خطتك التالية.{% endif %}</h2>
+    <div class="row g-4 mt-1"><div class="col-md-4"><article class="step"><span>01</span><h3>{% if lang == 'en' %}Add your resume{% else %}أضف سيرتك{% endif %}</h3><p>{% if lang == 'en' %}Paste your resume text securely.{% else %}الصق محتوى سيرتك بأمان.{% endif %}</p></article></div><div class="col-md-4"><article class="step"><span>02</span><h3>{% if lang == 'en' %}Add the job{% else %}أضف الوظيفة{% endif %}</h3><p>{% if lang == 'en' %}Enter the role you want.{% else %}ضع وصف الوظيفة التي تستهدفها.{% endif %}</p></article></div><div class="col-md-4"><article class="step"><span>03</span><h3>{% if lang == 'en' %}See your insights{% else %}اعرف خطوتك{% endif %}</h3><p>{% if lang == 'en' %}Review matched and missing skills.{% else %}شاهد المهارات الموجودة والناقصة.{% endif %}</p></article></div></div>
+  </section>
+  <section id="features" class="feature-section"><div class="container"><p class="eyebrow">CAREERMATCH AI</p><h2>{% if lang == 'en' %}A more focused job search.{% else %}تقديم أذكى لكل فرصة.{% endif %}</h2><div class="row g-4"><div class="col-md-4"><article class="feature-card"><span>01 / MATCH</span><h3>{% if lang == 'en' %}Skill matching{% else %}مطابقة المهارات{% endif %}</h3><p>{% if lang == 'en' %}See what the role asks for and what your resume mentions.{% else %}اعرف المهارات المطلوبة وما يظهر منها في سيرتك.{% endif %}</p></article></div><div class="col-md-4"><article class="feature-card"><span>02 / GAP</span><h3>{% if lang == 'en' %}Gap overview{% else %}فجوة المهارات{% endif %}</h3><p>{% if lang == 'en' %}Spot relevant skills to learn or demonstrate with projects.{% else %}حدد ما يمكنك تعلمه أو إثباته بمشروع عملي.{% endif %}</p></article></div><div class="col-md-4"><article class="feature-card"><span>03 / HISTORY</span><h3>{% if lang == 'en' %}Analysis history{% else %}سجل التحليلات{% endif %}</h3><p>{% if lang == 'en' %}Return to past role comparisons from your dashboard.{% else %}ارجع إلى مقارناتك السابقة من لوحة التحكم.{% endif %}</p></article></div></div><a class="button button--gold mt-5" href="{% if user.is_authenticated %}{% url 'analyze' %}{% else %}{% url 'register' %}{% endif %}">{% if lang == 'en' %}Get started{% else %}ابدأ الآن{% endif %}</a></div></section>
+</main>
+{% endblock %}

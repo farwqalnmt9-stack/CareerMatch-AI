@@ -1,0 +1,31 @@
+{% load static %}
+<!doctype html>
+<html lang="{{ lang|default:'ar' }}" dir="{% if lang == 'en' %}ltr{% else %}rtl{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1A1A1A">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('career-theme') === 'light' ? 'light' : 'dark'; } catch {}
+  </script>
+  <title>{% block title %}CareerMatch AI{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  {% if lang == 'en' %}<link href="{% static 'core/bootstrap/bootstrap.min.css' %}" rel="stylesheet">{% else %}<link href="{% static 'core/bootstrap/bootstrap.rtl.min.css' %}" rel="stylesheet">{% endif %}
+  <link rel="stylesheet" href="{% static 'core/css/site.css' %}">
+  <link rel="stylesheet" href="{% static 'core/css/studio.css' %}">
+</head>
+<body>
+  <div class="settings-bar"><button type="button" disabled id="theme-toggle" aria-pressed="false"><span aria-hidden="true">◐</span> {% if lang == 'en' %}Light mode{% else %}الوضع الفاتح{% endif %}</button><div class="language-switch" aria-label="Language"><a href="{% url 'language_switch' 'ar' %}" {% if lang != 'en' %}aria-current="true"{% endif %}>عربي</a><span>/</span><a href="{% url 'language_switch' 'en' %}" {% if lang == 'en' %}aria-current="true"{% endif %}>EN</a></div></div>
+  {% if messages %}
+    <div class="message-stack" aria-live="polite">
+      {% for message in messages %}<div class="site-alert site-alert--{{ message.tags|default:'info' }}">{{ message }}</div>{% endfor %}
+    </div>
+  {% endif %}
+  {% block content %}{% endblock %}
+  <script async src="{% static 'core/bootstrap/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'core/js/site.js' %}"></script>
+  <script src="{% static 'core/js/studio.js' %}"></script>
+</body>
+</html>

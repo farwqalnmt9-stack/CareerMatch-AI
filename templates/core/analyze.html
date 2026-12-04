@@ -1,0 +1,39 @@
+{% extends 'core/app_base.html' %}
+{% block title %}CareerMatch AI | {% if lang == 'en' %}Analyze{% else %}التحليل{% endif %}{% endblock %}
+{% block app_content %}
+<div class="app-heading">
+  <div>
+    <p class="eyebrow eyebrow--dark">CAREERMATCH AI</p>
+    <h1>{% if lang == 'en' %}Compare your resume{% else %}قارن سيرتك الذاتية{% endif %}</h1>
+    <p>{% if lang == 'en' %}Paste your resume and the role you want to explore.{% else %}الصق سيرتك ووصف الوظيفة التي تهمّك.{% endif %}</p>
+  </div>
+</div>
+{% if local_model_enabled %}
+<div class="analysis-notice">{% if lang == 'en' %}Local fit classification is available. It runs on this computer and labels the match as low, partial, or strong.{% else %}تصنيف التوافق المحلي متاح. يعمل على هذا الجهاز ويصنّف التوافق إلى ضعيف أو جزئي أو قوي.{% endif %}</div>
+{% endif %}
+{% if ai_enabled %}
+<div class="analysis-notice">{% if lang == 'en' %}AI review is enabled. Your submitted text is sent to OpenAI for this analysis.{% else %}المراجعة الذكية مفعّلة. سيُرسل النص الذي تدخله إلى OpenAI لإجراء هذا التحليل.{% endif %}</div>
+{% else %}
+<div class="analysis-notice">{% if lang == 'en' %}OpenAI review is not configured. Skill matching{% if local_model_enabled %} and local fit classification are{% else %} is{% endif %} available.{% else %}مراجعة OpenAI غير مهيّأة حالياً. مطابقة المهارات{% if local_model_enabled %} وتصنيف التوافق المحلي متاحان{% else %} متاحة{% endif %}.{% endif %}</div>
+{% endif %}
+{% if error %}<div class="error-panel" role="alert">{% if lang == 'en' %}Enter a title and at least 80 characters in each text area.{% else %}أدخل عنواناً و80 حرفاً على الأقل في كل حقل نصي.{% endif %}</div>{% endif %}
+<form method="post" class="analysis-form">
+  {% csrf_token %}
+  <div class="form-field">
+    <label for="job_title">{% if lang == 'en' %}Job title{% else %}عنوان الوظيفة{% endif %}</label>
+    <input id="job_title" name="job_title" maxlength="160" required value="{{ title|default:'' }}">
+  </div>
+  <div class="analysis-grid">
+    <div class="form-field">
+      <label for="resume_text">{% if lang == 'en' %}Resume text{% else %}نص السيرة الذاتية{% endif %}</label>
+      <textarea id="resume_text" name="resume_text" minlength="80" required rows="14">{{ resume|default:'' }}</textarea>
+    </div>
+    <div class="form-field">
+      <label for="job_text">{% if lang == 'en' %}Job description{% else %}وصف الوظيفة{% endif %}</label>
+      <textarea id="job_text" name="job_text" minlength="80" required rows="14">{{ job|default:'' }}</textarea>
+    </div>
+  </div>
+  <p class="helper">{% if lang == 'en' %}Use only information you are comfortable sharing. Results are guidance, not a hiring decision.{% else %}أدخل فقط المعلومات التي ترتاح لمشاركتها. النتيجة إرشادية ولا تمثل قرار توظيف.{% endif %}</p>
+  <button class="button button--gold" type="submit">{% if lang == 'en' %}Analyze match{% else %}حلّل التوافق{% endif %}</button>
+</form>
+{% endblock %}
